@@ -67,6 +67,9 @@ textarea{resize:none;min-height:28px;max-height:150px;flex:1;background:transpar
 .fact button:hover{color:var(--err)}
 .addrow{display:flex;gap:8px}.addrow input{flex:1;background:#10151d;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text);min-width:0}
 .danger{border-color:#6a3a38;color:#f0c9c6}
+.sources{margin-top:8px;font-size:12px;color:var(--muted);display:grid;gap:3px}
+.sources a{color:var(--accent);text-decoration:none;overflow-wrap:anywhere}.sources a:hover{text-decoration:underline}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px}.check input{margin-top:4px;width:auto}
 @media(max-width:720px){.app{grid-template-columns:1fr}.sidebar{display:none}.topbar{padding:0 16px}.content{padding:25px 16px 14px}.welcome{margin:auto 0 22px}}
 </style>
 </head>
@@ -103,6 +106,7 @@ let memory=load('kio_memory',[]);
 if(!Array.isArray(memory))memory=[];
 let profile=load('kio_profile',{name:'',custom:''});
 if(!profile||typeof profile!=='object')profile={name:'',custom:''};
+let health={ok:false,webSearch:false};
 let current=null;
 const pending=new Set();   // id чатів, що чекають відповіді
 const errors=new Map();    // id чату -> текст помилки (не зберігається)
@@ -116,6 +120,7 @@ async function checkHealth(){
   try{
     const r=await fetch('/api/health',{cache:'no-store'});
     const d=await r.json();
+    health=d;
     if(d.ok){dot.className='dot ok';txt.textContent='ШІ підключено'}
     else{dot.className='dot bad';txt.textContent='ШІ не налаштовано на сервері'}
   }catch(_){dot.className='dot bad';txt.textContent='Сервер недоступний'}
@@ -134,20 +139,30 @@ function renderHistory(){
     h.appendChild(b);
   });
 }
-function messageRow(role,text){
+function messageRow(role,text,sources){
   const row=document.createElement('div');row.className='message '+role;
   const av=document.createElement('div');av.className='avatar';av.textContent=role==='user'?'ВИ':'K';
   const wrap=document.createElement('div');wrap.className='bubble';
   const who=document.createElement('div');who.className='who';who.textContent=role==='user'?'Ви':'KIO';
   const body=document.createElement('div');body.className='body';
   if(text!=null)body.textContent=text;
-  wrap.append(who,body);row.append(av,wrap);
+  wrap.append(who,body);
+  if(Array.isArray(sources)&&sources.length){
+    const box=document.createElement('div');box.className='sources';
+    sources.forEach((s,i)=>{
+      if(!s||!/^https?:\/\//.test(s.url))return;
+      const a=document.createElement('a');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';
+      a.textContent=(i+1)+'. '+(s.title||s.url);box.appendChild(a);
+    });
+    if(box.children.length)wrap.appendChild(box);
+  }
+  row.append(av,wrap);
   return {row,body,wrap};
 }
 function renderMessages(){
   const box=$('messages');box.innerHTML='';
   if(!current)return;
-  current.messages.forEach(m=>box.appendChild(messageRow(m.role==='user'?'user':'assistant',m.text).row));
+  current.messages.forEach(m=>box.appendChild(messageRow(m.role==='user'?'user':'assistant',m.text,m.sources).row));
   if(pending.has(current.id)){
     const t=messageRow('assistant',null);
     t.body.innerHTML='<span class="typing" role="status" aria-label="KIO думає"><i></i><i></i><i></i></span>';
@@ -177,7 +192,8 @@ async function requestReply(chat){
       body:JSON.stringify({
         messages:chat.messages.map(m=>({role:m.role==='user'?'user':'assistant',content:m.text})),
         memory:memory,
-        profile:{name:profile.name||'',custom:profile.custom||''}
+        profile:{name:profile.name||'',custom:profile.custom||''},
+        webSearch:Boolean(profile.webSearch)&&Boolean(health.webSearch)
       })
     });
     let data=null;
@@ -185,7 +201,7 @@ async function requestReply(chat){
     if(!res.ok||!data||!data.reply){
       throw new Error((data&&data.message)||('Помилка сервера ('+res.status+'). Спробуй ще раз.'));
     }
-    if(chats.includes(chat)){chat.messages.push({role:'assistant',text:data.reply});save()}
+    if(chats.includes(chat)){chat.messages.push({role:'assistant',text:data.reply,sources:Array.isArray(data.sources)?data.sources:[]});save()}
   }catch(e){
     errors.set(chat.id,e instanceof TypeError?'Немає з’єднання з сервером. Перевір інтернет і спробуй ще раз.':e.message);
   }finally{
@@ -232,9 +248,12 @@ function openModal(mode){
     f.innerHTML=
       '<div class="field"><label for="setName">Ваше ім’я</label><input id="setName" maxlength="60" autocomplete="off"></div>'+
       '<div class="field"><label for="setCustom">Додаткові побажання до стилю</label><textarea id="setCustom" maxlength="600" placeholder="Наприклад: відповідай коротко, давай приклади коду"></textarea><small>До 600 символів. Не скасовує вимоги до чесності.</small></div>'+
+      '<div class="field"><label class="check"><input type="checkbox" id="setSearch"><span>Пошук в інтернеті для актуальних відповідей</span></label><small id="searchNote"></small></div>'+
       '<div class="field"><label>Дані</label><button class="iconbtn danger" id="wipeChats" type="button">Видалити всі чати</button></div>';
     $('setName').value=profile.name||'';
     $('setCustom').value=profile.custom||'';
+    $('setSearch').checked=Boolean(profile.webSearch);
+    $('searchNote').textContent=health.webSearch?'Пошук підключено на сервері.':'Пошук ще не підключено на сервері (потрібна змінна TAVILY_API_KEY у Render).';
     $('wipeChats').onclick=()=>{
       if(!confirm('Видалити всі чати з цього браузера? Цю дію не можна скасувати.'))return;
       chats=[];current=null;errors.clear();save();$('messages').innerHTML='';$('welcome').style.display='block';updateSendState();closeModal();
@@ -268,7 +287,7 @@ function renderMemory(f){
 }
 $('saveModal').onclick=()=>{
   const n=$('setName'),c=$('setCustom');
-  if(n&&c){profile={name:n.value.trim().slice(0,60),custom:c.value.trim().slice(0,600)};persist('kio_profile',profile)}
+  if(n&&c){profile={name:n.value.trim().slice(0,60),custom:c.value.trim().slice(0,600),webSearch:$('setSearch').checked};persist('kio_profile',profile)}
   closeModal();
 };
 $('memoryBtn').onclick=()=>openModal('memory');
