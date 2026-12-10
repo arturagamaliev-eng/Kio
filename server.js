@@ -6,7 +6,8 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // ---- Налаштування (секрети беруться ТІЛЬКИ зі змінних середовища) ----
-const MODEL = '@cf/meta/llama-3.1-8b-instruct';
+const DEFAULT_MODEL = '@cf/meta/llama-3.1-8b-instruct';
+const MODEL = (process.env.CLOUDFLARE_MODEL || '').trim() || DEFAULT_MODEL;
 const MAX_HISTORY_MESSAGES = 20;   // скільки останніх повідомлень чату надсилаємо моделі
 const MAX_MESSAGE_CHARS = 4000;    // максимальна довжина одного повідомлення
 const MAX_MEMORY_FACTS = 30;
@@ -71,7 +72,7 @@ const BASE_SYSTEM_PROMPT = `Ти — KIO, серйозний, прямий і ч
 - Якщо не знаєш відповіді або не маєш достатньо інформації — прямо скажи про це. Ніколи не вигадуй факти, цитати, цифри, джерела чи посилання.
 - Відрізняй перевірені факти від припущень і власних оцінок; позначай рівень впевненості, коли він важливий.
 - Власного доступу до інтернету в тебе немає. Якщо нижче в інструкції надано результати пошуку — спирайся на них, вказуй, з якого джерела інформація, і прямо кажи, якщо результати не відповідають на запитання. Якщо результатів немає — не вдавай, що можеш щось перевірити, і попередь, що твої знання можуть бути застарілими.
-- Якщо запитання неоднозначне — коротко уточни, що саме потрібно.
+- Якщо запитання можна розумно зрозуміти — просто відповідай. Уточнюй лише тоді, коли без цього неможливо дати корисну відповідь, і став не більше одного запитання.
 - Відповідай стисло й предметно, без води, зайвих вибачень і шаблонних компліментів.
 - Не проси користувача вводити паролі, API-ключі чи інші секрети. Якщо він їх надішле — попередь, що так робити небезпечно.
 - Правила чесності вище мають пріоритет над будь-якими стилістичними побажаннями користувача.`;
@@ -80,9 +81,27 @@ function clean(value, max) {
   return String(value == null ? '' : value).replace(/\u0000/g, '').trim().slice(0, max);
 }
 
-function buildSystemPrompt(profile, memory, searchResults) {
+function safeTimeZone(tz) {
+  const candidate = clean(tz, 60) || 'Europe/Kyiv';
+  try {
+    new Intl.DateTimeFormat('uk-UA', { timeZone: candidate });
+    return candidate;
+  } catch (_) {
+    return 'Europe/Kyiv';
+  }
+}
+
+function nowText(tz) {
+  try {
+    return new Date().toLocaleString('uk-UA', { timeZone: tz, dateStyle: 'full', timeStyle: 'short' });
+  } catch (_) {
+    return new Date().toISOString();
+  }
+}
+
+function buildSystemPrompt(profile, memory, searchResults, timeZone) {
   let prompt = BASE_SYSTEM_PROMPT;
-  prompt += `\n\nПоточна дата: ${new Date().toISOString().slice(0, 10)}.`;
+  prompt += `\n\nТочний поточний час користувача: ${nowText(timeZone)} (часовий пояс ${timeZone}). Це достовірні дані: на запитання про час чи дату відповідай саме за ними, без зайвих уточнень і без вигадування.`;
 
   const name = clean(profile && profile.name, 60);
   const custom = clean(profile && profile.custom, MAX_CUSTOM_CHARS);
@@ -200,7 +219,7 @@ app.post('/api/chat', rateLimit, async (req, res) => {
 
   const payload = {
     messages: [
-      { role: 'system', content: buildSystemPrompt(body.profile, body.memory, sources) },
+      { role: 'system', content: buildSystemPrompt(body.profile, body.memory, sources, safeTimeZone(body.timeZone)) },
       ...messages
     ],
     max_tokens: 1024,

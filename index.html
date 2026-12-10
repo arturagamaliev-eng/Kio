@@ -193,7 +193,8 @@ async function requestReply(chat){
         messages:chat.messages.map(m=>({role:m.role==='user'?'user':'assistant',content:m.text})),
         memory:memory,
         profile:{name:profile.name||'',custom:profile.custom||''},
-        webSearch:Boolean(profile.webSearch)&&Boolean(health.webSearch)
+        webSearch:Boolean(profile.webSearch)&&Boolean(health.webSearch),
+        timeZone:(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){return ''}})()
       })
     });
     let data=null;
