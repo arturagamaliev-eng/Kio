@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#101319">
+<title>KIO — Personal AI</title>
+<style>
+:root{color-scheme:dark;--bg:#101319;--panel:#171c25;--panel2:#1d2430;--line:#2a3341;--text:#edf1f7;--muted:#929cac;--accent:#9db8e8}
+*{box-sizing:border-box}html,body{overscroll-behavior-y:none;touch-action:pan-y}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,textarea,input{font:inherit}button{cursor:pointer}
+.app{min-height:100dvh;display:grid;grid-template-columns:270px 1fr}
+.sidebar{background:#131821;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;padding:3px 7px 18px;border-bottom:1px solid var(--line)}
+.logo{width:42px;height:42px;border-radius:11px;background:#e7edf7;color:#131821;display:grid;place-items:center;font-size:25px;font-weight:800;letter-spacing:-2px}
+.brand strong{display:block;font-size:18px;letter-spacing:2px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.5px}
+.newchat,.sidebtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:11px 13px;text-align:left}
+.newchat{background:#e7edf7;color:#111722;border:0;font-weight:650;text-align:center}
+.side-label{font-size:11px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase;margin:2px 7px}
+.history{display:flex;flex-direction:column;gap:7px}.history-item{border:0;background:transparent;color:#c5ccd7;text-align:left;padding:9px 10px;border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.history-item:hover,.sidebtn:hover{background:var(--panel2)}
+.sidebar-bottom{margin-top:auto;display:grid;gap:8px}
+.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;padding:10px 7px}
+.dot{width:7px;height:7px;border-radius:50%;background:#d6a75d}
+.main{min-width:0;display:flex;flex-direction:column;min-height:100dvh}
+.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.topbar-title{font-weight:600;letter-spacing:.3px}.topbar-sub{color:var(--muted);font-size:12px}
+.iconbtn{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 11px}
+.content{width:min(850px,100%);margin:0 auto;flex:1;display:flex;flex-direction:column;padding:34px 24px 20px}
+.welcome{margin:auto 0 28px;padding:25px 0 8px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,44px);letter-spacing:-1.8px;line-height:1.12;margin:12px 0}
+.welcome p{max-width:570px;color:#aeb7c5;margin:12px 0 0}
+.messages{display:flex;flex-direction:column;gap:20px;padding-bottom:22px}
+.message{display:flex;gap:12px;align-items:flex-start}.avatar{flex:0 0 30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;background:#e7edf7;color:#121722}
+.message.user .avatar{background:#303b4c;color:#eaf0fa}
+.bubble{min-width:0;max-width:700px}.who{font-size:12px;color:var(--muted);margin-bottom:4px}.body{white-space:pre-wrap;overflow-wrap:anywhere}
+.notice{border:1px solid #574b34;background:#282319;color:#e7d8b9;padding:12px 14px;border-radius:10px;font-size:13px;margin-top:14px}
+.composer-wrap{position:sticky;bottom:0;padding:10px 0 12px;background:linear-gradient(transparent,var(--bg) 18%)}
+.composer{display:flex;gap:10px;align-items:flex-end;background:var(--panel);border:1px solid #354052;border-radius:14px;padding:10px}
+textarea{resize:none;min-height:28px;max-height:150px;flex:1;background:transparent;border:0;outline:0;color:var(--text);padding:5px 3px}
+.send{border:0;background:#e7edf7;color:#111722;border-radius:10px;padding:9px 15px;font-weight:700}
+.hint{text-align:center;color:#727e90;font-size:11px;padding-top:9px}
+.empty{color:var(--muted);font-size:13px;padding:8px}
+.modal-back{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px}
+.modal{width:min(480px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 20px 70px #0008}
+.modal h2{margin:0 0 8px}.modal p{color:var(--muted);font-size:13px}
+.field{display:grid;gap:6px;margin:15px 0}.field label{font-size:13px;color:#c6cfdb}.field input{background:#10151d;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text)}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+@media(max-width:720px){.app{grid-template-columns:1fr}.sidebar{display:none}.topbar{padding:0 16px}.content{padding:25px 16px 14px}.welcome{margin:auto 0 22px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">K</div><div><strong>KIO</strong><small>PERSONAL AI</small></div></div>
+    <button class="newchat" id="newChat">＋ Новий чат</button>
+    <div><div class="side-label">Історія</div><div class="history" id="history"><div class="empty">Поки що немає чатів</div></div></div>
+    <div class="sidebar-bottom">
+      <button class="sidebtn" id="memoryBtn">◈ Пам'ять</button>
+      <button class="sidebtn" id="settingsBtn">⚙ Налаштування</button>
+      <div class="status"><span class="dot"></span> ШІ ще не підключено</div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="topbar-title">KIO <span style="color:var(--muted);font-weight:400">/ Особистий асистент</span></div><div class="topbar-sub">Серйозний. Прямий. Аргументований.</div></div><button class="iconbtn" id="mobileSettings">⚙</button></header>
+    <section class="content">
+      <div class="welcome" id="welcome"><div class="eyebrow">PERSONAL AI ASSISTANT</div><h1>Без зайвих слів.<br>По суті.</h1><p>Я — KIO. Моя мета — давати чесні, обґрунтовані відповіді. Я не погоджуватимусь автоматично й прямо скажу, якщо не матиму достатньо інформації.</p><div class="notice">Початковий інтерфейс готовий. Щоб KIO почав відповідати як справжній ШІ, наступним кроком підключимо AI-сервіс через сервер. Не вводь сюди паролі чи секретні ключі.</div></div>
+      <div class="messages" id="messages"></div>
+      <div class="composer-wrap"><div class="composer"><textarea id="prompt" rows="1" placeholder="Напиши повідомлення KIO..."></textarea><button class="send" id="send">Надіслати</button></div><div class="hint">Enter — надіслати · Shift + Enter — новий рядок</div></div>
+    </section>
+  </main>
+</div>
+<div class="modal-back" id="modalBack"><div class="modal"><h2 id="modalTitle">Налаштування</h2><p id="modalText">Параметри KIO.</p><div id="modalFields"></div><div class="modal-actions"><button class="iconbtn" id="closeModal">Закрити</button><button class="send" id="saveModal">Зберегти</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let chats=JSON.parse(localStorage.getItem('kio_chats')||'[]');
+let current= null;
+let modalMode='settings';
+function save(){localStorage.setItem('kio_chats',JSON.stringify(chats));renderHistory()}
+function startChat(){current={id:Date.now(),title:'Новий чат',messages:[]};chats.unshift(current);save();renderMessages();$('welcome').style.display='none';$('prompt').focus()}
+function renderHistory(){const h=$('history');h.innerHTML='';if(!chats.length){h.innerHTML='<div class="empty">Поки що немає чатів</div>';return}chats.slice(0,20).forEach(c=>{const b=document.createElement('button');b.className='history-item';b.textContent=c.title;b.onclick=()=>{current=c;renderMessages();$('welcome').style.display=c.messages.length?'none':'block'};h.appendChild(b)})}
+function renderMessages(){const box=$('messages');box.innerHTML='';if(!current)return;current.messages.forEach(m=>{const row=document.createElement('div');row.className='message '+m.role;const av=document.createElement('div');av.className='avatar';av.textContent=m.role==='user'?'ВИ':'K';const wrap=document.createElement('div');wrap.className='bubble';const who=document.createElement('div');who.className='who';who.textContent=m.role==='user'?'Ви':'KIO';const body=document.createElement('div');body.className='body';body.textContent=m.text;wrap.append(who,body);row.append(av,wrap);box.appendChild(row)});box.scrollTop=box.scrollHeight}
+function send(){const text=$('prompt').value.trim();if(!text)return;if(!current)startChat();current.messages.push({role:'user',text});if(current.messages.length===1)current.title=text.slice(0,34);$('prompt').value='';save();renderMessages();$('welcome').style.display='none';const n=document.createElement('div');n.className='notice';n.textContent='KIO ще не підключений до мовної моделі. Повідомлення збережено в історії. Наступним кроком підключимо справжній ШІ через захищений сервер.';$('messages').appendChild(n);save()}
+$('send').onclick=send;$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+$('newChat').onclick=()=>{current=null;$('messages').innerHTML='';$('welcome').style.display='block';startChat()};
+function openModal(mode){modalMode=mode;$('modalBack').style.display='flex';$('modalFields').innerHTML='';if(mode==='memory'){$('modalTitle').textContent="Пам'ять KIO";$('modalText').textContent='На цьому етапі історія чатів зберігається лише в цьому браузері. Пізніше додамо окрему пам’ять фактів, яку можна переглядати й видаляти.';$('modalFields').innerHTML='<div class="notice">Пам’ять між різними пристроями поки не синхронізується.</div>';$('saveModal').style.display='none'}else{$('modalTitle').textContent='Налаштування';$('modalText').textContent='Налаштування профілю асистента.';$('modalFields').innerHTML='<div class="field"><label>Ім’я асистента</label><input id="assistantName" value="KIO" disabled></div><div class="field"><label>Стиль</label><input value="Серйозний, прямий, аргументований" disabled></div><div class="notice">Підключення ШІ та налаштування пам’яті додамо на наступному етапі.</div>';$('saveModal').style.display='none'}}
+$('memoryBtn').onclick=()=>openModal('memory');$('settingsBtn').onclick=()=>openModal('settings');$('mobileSettings').onclick=()=>openModal('settings');$('closeModal').onclick=()=>$('modalBack').style.display='none';$('saveModal').onclick=()=>$('modalBack').style.display='none';$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))$('modalBack').style.display='none'});
+renderHistory();
+</script>
+</body>
+</html>
