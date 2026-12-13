@@ -11,25 +11,36 @@
 button,textarea,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .app{min-height:100dvh;display:grid;grid-template-columns:270px 1fr}
-.sidebar{background:#131821;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:20px}
-.brand{display:flex;align-items:center;gap:12px;padding:3px 7px 18px;border-bottom:1px solid var(--line)}
+.sidebar{background:#131821;border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:16px;position:sticky;top:0;height:100dvh;overflow:hidden}
+.brand{display:flex;align-items:center;gap:12px;padding:3px 7px 16px;border-bottom:1px solid var(--line)}
 .logo{width:42px;height:42px;border-radius:11px;background:#e7edf7;color:#131821;display:grid;place-items:center;font-size:25px;font-weight:800;letter-spacing:-2px}
 .brand strong{display:block;font-size:18px;letter-spacing:2px}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.5px}
 .newchat,.sidebtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:11px 13px;text-align:left}
 .newchat{background:#e7edf7;color:#111722;border:0;font-weight:650;text-align:center}
-.side-label{font-size:11px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase;margin:2px 7px}
-.history{display:flex;flex-direction:column;gap:7px}.history-item{border:0;background:transparent;color:#c5ccd7;text-align:left;padding:9px 10px;border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.history-item.active{background:var(--panel2);color:var(--text)}
-.history-item:hover,.sidebtn:hover{background:var(--panel2)}
-.sidebar-bottom{margin-top:auto;display:grid;gap:8px}
-.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;padding:10px 7px}
+.side-label{font-size:11px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase;margin:2px 7px 6px}
+.hist-wrap{flex:1;min-height:0;overflow:auto}
+.history{display:flex;flex-direction:column;gap:4px}
+.hrow{display:flex;align-items:center;border-radius:8px}
+.hrow.active,.hrow:hover{background:var(--panel2)}
+.history-item{flex:1;min-width:0;border:0;background:transparent;color:#c5ccd7;text-align:left;padding:9px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:8px}
+.hrow.active .history-item{color:var(--text)}
+.more{flex:0 0 auto;border:0;background:transparent;color:var(--muted);padding:6px 10px;font-size:18px;line-height:1;border-radius:8px}
+.more:hover{color:var(--text)}
+.sidebtn:hover{background:var(--panel2)}
+.sidebar-bottom{display:grid;gap:8px}
+.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;padding:6px 7px}
 .dot{flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
 .dot.ok{background:var(--ok)}.dot.bad{background:var(--err)}
+.account{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:8px;background:var(--panel)}
+.account small{color:var(--muted);font-size:12px}
+.acc-name{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .main{min-width:0;display:flex;flex-direction:column;min-height:100dvh}
-.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:10px}
+.topbar-left{display:flex;align-items:center;gap:12px;min-width:0}
 .topbar-title{font-weight:600;letter-spacing:.3px}.topbar-sub{color:var(--muted);font-size:12px}
 .iconbtn{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 11px}
 .iconbtn:hover{background:var(--panel2)}
+.menu-btn{display:none}
 .content{width:min(850px,100%);margin:0 auto;flex:1;display:flex;flex-direction:column;padding:34px 24px 20px}
 .welcome{margin:auto 0 28px;padding:25px 0 8px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
 h1{font-size:clamp(30px,5vw,44px);letter-spacing:-1.8px;line-height:1.12;margin:12px 0}
@@ -38,6 +49,8 @@ h1{font-size:clamp(30px,5vw,44px);letter-spacing:-1.8px;line-height:1.12;margin:
 .message{display:flex;gap:12px;align-items:flex-start}.avatar{flex:0 0 30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;background:#e7edf7;color:#121722}
 .message.user .avatar{background:#303b4c;color:#eaf0fa}
 .bubble{min-width:0;max-width:700px}.who{font-size:12px;color:var(--muted);margin-bottom:4px}.body{white-space:pre-wrap;overflow-wrap:anywhere}
+.sources{margin-top:8px;font-size:12px;color:var(--muted);display:grid;gap:3px}
+.sources a{color:var(--accent);text-decoration:none;overflow-wrap:anywhere}.sources a:hover{text-decoration:underline}
 .notice{border:1px solid #574b34;background:#282319;color:#e7d8b9;padding:12px 14px;border-radius:10px;font-size:13px;margin-top:14px}
 .notice.error{border-color:#6a3a38;background:#2a1b1b;color:#f0c9c6;margin-top:0}
 .notice.error button{margin-top:10px}
@@ -52,13 +65,14 @@ textarea{resize:none;min-height:28px;max-height:150px;flex:1;background:transpar
 .send{border:0;background:#e7edf7;color:#111722;border-radius:10px;padding:9px 15px;font-weight:700}
 .hint{text-align:center;color:#727e90;font-size:11px;padding-top:9px}
 .empty{color:var(--muted);font-size:13px;padding:8px}
-.modal-back{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal-back{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
 .modal{width:min(480px,100%);max-height:90dvh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 20px 70px #0008}
-.modal h2{margin:0 0 8px}.modal p{color:var(--muted);font-size:13px}
+.modal h2{margin:0 0 8px;overflow-wrap:anywhere}.modal p{color:var(--muted);font-size:13px}
 .field{display:grid;gap:6px;margin:15px 0}.field label{font-size:13px;color:#c6cfdb}
-.field input,.field textarea{background:#10151d;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text);width:100%}
+.field input[type=text],.field input:not([type]),.field textarea{background:#10151d;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text);width:100%}
 .field textarea{min-height:90px;max-height:200px;resize:vertical}
 .field small{color:var(--muted);font-size:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px}.check input{margin-top:4px;width:auto}
 .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
 .facts{display:grid;gap:7px;margin:14px 0}
 .fact{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;background:#10151d;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:14px}
@@ -67,76 +81,204 @@ textarea{resize:none;min-height:28px;max-height:150px;flex:1;background:transpar
 .fact button:hover{color:var(--err)}
 .addrow{display:flex;gap:8px}.addrow input{flex:1;background:#10151d;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text);min-width:0}
 .danger{border-color:#6a3a38;color:#f0c9c6}
-.sources{margin-top:8px;font-size:12px;color:var(--muted);display:grid;gap:3px}
-.sources a{color:var(--accent);text-decoration:none;overflow-wrap:anywhere}.sources a:hover{text-decoration:underline}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:14px}.check input{margin-top:4px;width:auto}
-@media(max-width:720px){.app{grid-template-columns:1fr}.sidebar{display:none}.topbar{padding:0 16px}.content{padding:25px 16px 14px}.welcome{margin:auto 0 22px}}
+.actions-col{display:grid;gap:8px;margin-top:6px}
+.actions-col .iconbtn{text-align:left;padding:11px 13px}
+.drawer-back{position:fixed;inset:0;background:#0008;z-index:15;display:none}
+@media(max-width:720px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;width:min(310px,86vw);z-index:16;transform:translateX(-102%);transition:transform .2s ease;overflow:auto;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+  .sidebar.open{transform:none}
+  .sidebar.open ~ .drawer-back,.drawer-back.show{display:block}
+  .menu-btn{display:inline-block}
+  .topbar{padding:0 16px}.content{padding:25px 16px 14px}.welcome{margin:auto 0 22px}
+  .hist-wrap{flex:none;min-height:120px}
+  .more{padding:8px 12px}
+}
+@media (prefers-reduced-motion:reduce){.sidebar{transition:none}}
 </style>
 </head>
 <body>
 <div class="app">
-  <aside class="sidebar">
+  <aside class="sidebar" id="sidebar">
     <div class="brand"><div class="logo">K</div><div><strong>KIO</strong><small>PERSONAL AI</small></div></div>
     <button class="newchat" id="newChat">＋ Новий чат</button>
-    <div><div class="side-label">Історія</div><div class="history" id="history"><div class="empty">Поки що немає чатів</div></div></div>
+    <div class="hist-wrap"><div class="side-label">Історія</div><div class="history" id="history"><div class="empty">Поки що немає чатів</div></div></div>
     <div class="sidebar-bottom">
+      <div class="account" id="account"></div>
       <button class="sidebtn" id="memoryBtn">◈ Пам'ять</button>
       <button class="sidebtn" id="settingsBtn">⚙ Налаштування</button>
       <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">Перевірка підключення…</span></div>
     </div>
   </aside>
+  <div class="drawer-back" id="drawerBack"></div>
   <main class="main">
-    <header class="topbar"><div><div class="topbar-title">KIO <span style="color:var(--muted);font-weight:400">/ Особистий асистент</span></div><div class="topbar-sub">Серйозний. Прямий. Аргументований.</div></div><button class="iconbtn" id="mobileSettings" aria-label="Налаштування">⚙</button></header>
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="iconbtn menu-btn" id="menuBtn" aria-label="Меню та історія чатів">☰</button>
+        <div><div class="topbar-title">KIO <span style="color:var(--muted);font-weight:400">/ Особистий асистент</span></div><div class="topbar-sub">Серйозний. Прямий. Аргументований.</div></div>
+      </div>
+      <button class="iconbtn" id="mobileSettings" aria-label="Налаштування">⚙</button>
+    </header>
     <section class="content">
-      <div class="welcome" id="welcome"><div class="eyebrow">PERSONAL AI ASSISTANT</div><h1>Без зайвих слів.<br>По суті.</h1><p>Я — KIO. Моя мета — давати чесні, обґрунтовані відповіді. Я не погоджуватимусь автоматично й прямо скажу, якщо не матиму достатньо інформації.</p><div class="notice" id="welcomeNotice">KIO може помилятися. Важливі факти, медичні, юридичні та фінансові питання перевіряй у надійних джерелах. Не вводь сюди паролі чи секретні ключі.</div></div>
+      <div class="welcome" id="welcome"><div class="eyebrow">PERSONAL AI ASSISTANT</div><h1>Без зайвих слів.<br>По суті.</h1><p>Я — KIO. Моя мета — давати чесні, обґрунтовані відповіді. Я не погоджуватимусь автоматично й прямо скажу, якщо не матиму достатньо інформації.</p><div class="notice">KIO може помилятися. Важливі факти, медичні, юридичні та фінансові питання перевіряй у надійних джерелах. Не вводь сюди паролі чи секретні ключі.</div></div>
       <div class="messages" id="messages" aria-live="polite"></div>
       <div class="composer-wrap"><div class="composer"><textarea id="prompt" rows="1" maxlength="4000" placeholder="Напиши повідомлення KIO..."></textarea><button class="send" id="send">Надіслати</button></div><div class="hint">Enter — надіслати · Shift + Enter — новий рядок</div></div>
     </section>
   </main>
 </div>
-<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Налаштування</h2><p id="modalText">Параметри KIO.</p><div id="modalFields"></div><div class="modal-actions"><button class="iconbtn" id="closeModal">Закрити</button><button class="send" id="saveModal">Зберегти</button></div></div></div>
+<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Налаштування</h2><p id="modalText"></p><div id="modalFields"></div><div class="modal-actions"><button class="iconbtn" id="closeModal">Закрити</button><button class="send" id="saveModal">Зберегти</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
 
-/* ---------- Сховище (лише в цьому браузері) ---------- */
+/* ---------- Дані: локально в браузері, а після входу — ще й в акаунті ---------- */
 function load(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v==null?fallback:v}catch(_){return fallback}}
-let chats=load('kio_chats',[]);
-if(!Array.isArray(chats))chats=[];
-let memory=load('kio_memory',[]);
-if(!Array.isArray(memory))memory=[];
-let profile=load('kio_profile',{name:'',custom:''});
-if(!profile||typeof profile!=='object')profile={name:'',custom:''};
-let health={ok:false,webSearch:false};
-let current=null;
-const pending=new Set();   // id чатів, що чекають відповіді
-const errors=new Map();    // id чату -> текст помилки (не зберігається)
-
 function persist(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(_){}}
-function save(){persist('kio_chats',chats);renderHistory()}
+function normChat(c){
+  const id=Number(c.id)||Date.now();
+  return {id,title:String(c.title||'Новий чат').slice(0,80),pinned:Boolean(c.pinned),updated:Number(c.updated)||id,
+    messages:Array.isArray(c.messages)?c.messages.filter(m=>m&&typeof m.text==='string').map(m=>{
+      const o={role:m.role==='user'?'user':'assistant',text:m.text};
+      if(Array.isArray(m.sources)&&m.sources.length)o.sources=m.sources;
+      return o}):[]};
+}
+function normProfile(p){p=p&&typeof p==='object'?p:{};return {name:String(p.name||'').slice(0,60),custom:String(p.custom||'').slice(0,600),webSearch:p.webSearch!==false}}
+
+let chats=load('kio_chats',[]);chats=Array.isArray(chats)?chats.filter(c=>c&&typeof c==='object').map(normChat):[];
+let memory=load('kio_memory',[]);memory=Array.isArray(memory)?memory.filter(x=>typeof x==='string'):[];
+let profile=normProfile(load('kio_profile',{}));
+let current=null;
+let health={ok:false,webSearch:false};
+let me={authReady:false,googleClientId:'',syncReady:false,user:null};
+const pending=new Set();
+const errors=new Map();
+
+function persistLocal(){persist('kio_chats',chats);persist('kio_memory',memory);persist('kio_profile',profile)}
+function save(){persistLocal();renderHistory();scheduleSync()}
+function touch(c){c.updated=Date.now()}
+
+/* ---------- Синхронізація з акаунтом ---------- */
+let syncTimer=null,syncOk=false,syncMsg='';
+function setSync(t){syncMsg=t;const el=$('syncText');if(el)el.textContent=t}
+function scheduleSync(){
+  if(!me.user||!me.syncReady||!syncOk)return;
+  setSync('Збереження…');clearTimeout(syncTimer);syncTimer=setTimeout(pushRemote,1200);
+}
+async function pushRemote(){
+  if(!me.user||!syncOk)return;
+  try{
+    const r=await fetch('/api/data',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({chats,memory,profile})});
+    if(r.status===401){syncOk=false;setSync('Сесія закінчилась — увійди знову');return}
+    if(!r.ok)throw new Error();
+    setSync('Збережено в акаунті ✓');
+  }catch(_){setSync('Помилка синхронізації. Повторю при наступній зміні.')}
+}
+function mergeChats(a,b){
+  const map=new Map();
+  [...a,...b].forEach(c=>{const ex=map.get(c.id);if(!ex||(c.updated||0)>(ex.updated||0))map.set(c.id,c)});
+  return [...map.values()];
+}
+async function loadRemote(){
+  try{
+    const r=await fetch('/api/data',{cache:'no-store'});
+    if(!r.ok)throw new Error();
+    const {data}=await r.json();
+    const merge=localStorage.getItem('kio_merge')==='1';
+    if(data){
+      const rc=(data.chats||[]).map(normChat),rm=Array.isArray(data.memory)?data.memory:[],rp=normProfile(data.profile);
+      if(merge){chats=mergeChats(chats,rc);memory=[...new Set([...rm,...memory])].slice(0,30);if(rp.name||rp.custom)profile=rp}
+      else{chats=rc;memory=rm;profile=rp}
+      persistLocal();syncOk=true;
+      if(merge)await pushRemote();
+    }else{syncOk=true;await pushRemote()}
+    localStorage.removeItem('kio_merge');
+    setSync('Збережено в акаунті ✓');
+  }catch(_){syncOk=false;setSync('Не вдалося завантажити історію. Онови сторінку.')}
+}
+
+/* ---------- Вхід через Google ---------- */
+let gisLoaded=false;
+function renderAccount(){
+  const box=$('account');box.innerHTML='';
+  if(me.user){
+    const n=document.createElement('div');n.className='acc-name';n.textContent=me.user.name||me.user.email;
+    const e=document.createElement('small');e.textContent=me.user.email;
+    const s=document.createElement('small');s.id='syncText';s.textContent=me.syncReady?(syncMsg||''):'Сховище історії на сервері не підключене — історія лише в цьому браузері.';
+    const b=document.createElement('button');b.className='iconbtn';b.textContent='Вийти';b.onclick=logout;
+    box.append(n,e,s,b);
+  }else if(me.authReady&&me.googleClientId){
+    const t=document.createElement('small');t.textContent='Увійди, щоб історія зберігалась в акаунті.';
+    const g=document.createElement('div');g.id='gbtn';
+    box.append(t,g);
+    if(gisLoaded)renderGoogleButton();else loadGis();
+  }else{
+    const t=document.createElement('small');t.textContent='Вхід через Google ще не налаштований на сервері.';box.appendChild(t);
+  }
+}
+function loadGis(){
+  if(document.getElementById('gis'))return;
+  const s=document.createElement('script');s.id='gis';s.src='https://accounts.google.com/gsi/client';s.async=true;s.defer=true;
+  s.onload=()=>{gisLoaded=true;renderGoogleButton()};
+  s.onerror=()=>{const g=$('gbtn');if(g)g.textContent='Не вдалося завантажити вхід Google.'};
+  document.head.appendChild(s);
+}
+function renderGoogleButton(){
+  const g=$('gbtn');if(!g||!window.google||!google.accounts)return;
+  google.accounts.id.initialize({client_id:me.googleClientId,callback:onGoogle,auto_select:false});
+  google.accounts.id.renderButton(g,{theme:'filled_black',size:'large',text:'signin_with',shape:'rectangular',width:230});
+}
+async function onGoogle(resp){
+  try{
+    const r=await fetch('/api/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential:resp.credential})});
+    const d=await r.json().catch(()=>null);
+    if(!r.ok)throw new Error((d&&d.message)||'Не вдалося увійти.');
+    localStorage.setItem('kio_merge','1');
+    location.reload();
+  }catch(e){alert(e.message||'Не вдалося увійти.')}
+}
+async function logout(){
+  if(!confirm('Вийти з акаунту? Історія залишиться в акаунті, але на цьому пристрої буде очищена.'))return;
+  try{await fetch('/api/auth/logout',{method:'POST'})}catch(_){}
+  ['kio_chats','kio_memory','kio_profile','kio_merge'].forEach(k=>localStorage.removeItem(k));
+  location.reload();
+}
 
 /* ---------- Статус підключення ---------- */
 async function checkHealth(){
   const dot=$('statusDot'),txt=$('statusText');
   try{
     const r=await fetch('/api/health',{cache:'no-store'});
-    const d=await r.json();
-    health=d;
+    const d=await r.json();health=d;
     if(d.ok){dot.className='dot ok';txt.textContent='ШІ підключено'}
     else{dot.className='dot bad';txt.textContent='ШІ не налаштовано на сервері'}
   }catch(_){dot.className='dot bad';txt.textContent='Сервер недоступний'}
 }
+async function loadMe(){
+  try{const r=await fetch('/api/me',{cache:'no-store'});me=await r.json()}catch(_){}
+}
+
+/* ---------- Мобільне меню ---------- */
+function openDrawer(){$('sidebar').classList.add('open');$('drawerBack').classList.add('show')}
+function closeDrawer(){$('sidebar').classList.remove('open');$('drawerBack').classList.remove('show')}
+$('menuBtn').onclick=openDrawer;
+$('drawerBack').onclick=closeDrawer;
 
 /* ---------- Чати ---------- */
-function startChat(){current={id:Date.now(),title:'Новий чат',messages:[]};chats.unshift(current);save();renderMessages();$('welcome').style.display='none';$('prompt').focus()}
+function updateWelcome(){$('welcome').style.display=(current&&current.messages.length)?'none':'block'}
+function startChat(){
+  if(current&&current.messages.length===0){closeDrawer();$('prompt').focus();return}
+  current={id:Date.now(),title:'Новий чат',pinned:false,updated:Date.now(),messages:[]};
+  chats.unshift(current);save();renderMessages();updateWelcome();updateSendState();closeDrawer();$('prompt').focus();
+}
+function openChat(c){current=c;renderMessages();updateWelcome();renderHistory();updateSendState();closeDrawer()}
+function sortedChats(){return chats.slice().sort((a,b)=>(Number(b.pinned)-Number(a.pinned))||((b.updated||0)-(a.updated||0)))}
 function renderHistory(){
   const h=$('history');h.innerHTML='';
   if(!chats.length){h.innerHTML='<div class="empty">Поки що немає чатів</div>';return}
-  chats.slice(0,20).forEach(c=>{
-    const b=document.createElement('button');
-    b.className='history-item'+(current&&current.id===c.id?' active':'');
-    b.textContent=c.title;
-    b.onclick=()=>{current=c;renderMessages();$('welcome').style.display=c.messages.length?'none':'block';renderHistory();updateSendState()};
-    h.appendChild(b);
+  sortedChats().forEach(c=>{
+    const row=document.createElement('div');row.className='hrow'+(current&&current.id===c.id?' active':'');
+    const b=document.createElement('button');b.className='history-item';b.textContent=(c.pinned?'📌 ':'')+c.title;b.onclick=()=>openChat(c);
+    const m=document.createElement('button');m.className='more';m.textContent='⋯';m.setAttribute('aria-label','Дії з чатом');m.onclick=e=>{e.stopPropagation();openModal('chat',c)};
+    row.append(b,m);h.appendChild(row);
   });
 }
 function messageRow(role,text,sources){
@@ -173,8 +315,7 @@ function renderMessages(){
     const n=document.createElement('div');n.className='notice error';
     const msg=document.createElement('div');msg.textContent='⚠ '+err;
     const retry=document.createElement('button');retry.className='iconbtn';retry.textContent='Спробувати ще раз';
-    const chat=current;
-    retry.onclick=()=>requestReply(chat);
+    const chat=current;retry.onclick=()=>requestReply(chat);
     n.append(msg,retry);box.appendChild(n);
   }
   window.scrollTo({top:document.documentElement.scrollHeight});
@@ -193,16 +334,18 @@ async function requestReply(chat){
         messages:chat.messages.map(m=>({role:m.role==='user'?'user':'assistant',content:m.text})),
         memory:memory,
         profile:{name:profile.name||'',custom:profile.custom||''},
-        webSearch:Boolean(profile.webSearch)&&Boolean(health.webSearch),
+        webSearch:profile.webSearch!==false&&Boolean(health.webSearch),
         timeZone:(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){return ''}})()
       })
     });
     let data=null;
     try{data=await res.json()}catch(_){}
-    if(!res.ok||!data||!data.reply){
-      throw new Error((data&&data.message)||('Помилка сервера ('+res.status+'). Спробуй ще раз.'));
+    if(!res.ok||!data||!data.reply)throw new Error((data&&data.message)||('Помилка сервера ('+res.status+'). Спробуй ще раз.'));
+    if(chats.includes(chat)){
+      const m={role:'assistant',text:data.reply};
+      if(Array.isArray(data.sources)&&data.sources.length)m.sources=data.sources;
+      chat.messages.push(m);touch(chat);save();
     }
-    if(chats.includes(chat)){chat.messages.push({role:'assistant',text:data.reply,sources:Array.isArray(data.sources)?data.sources:[]});save()}
   }catch(e){
     errors.set(chat.id,e instanceof TypeError?'Немає з’єднання з сервером. Перевір інтернет і спробуй ще раз.':e.message);
   }finally{
@@ -220,9 +363,10 @@ function send(){
   if(pending.has(current.id))return;
   errors.delete(current.id);
   current.messages.push({role:'user',text});
-  if(current.messages.length===1)current.title=text.slice(0,34);
+  if(current.messages.length===1&&current.title==='Новий чат')current.title=text.slice(0,34);
+  touch(current);
   $('prompt').value='';autoGrow();
-  $('welcome').style.display='none';
+  updateWelcome();
   save();
   requestReply(current);
 }
@@ -230,37 +374,60 @@ function autoGrow(){const p=$('prompt');p.style.height='auto';p.style.height=Mat
 $('send').onclick=send;
 $('prompt').addEventListener('input',autoGrow);
 $('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}});
-$('newChat').onclick=()=>{current=null;$('messages').innerHTML='';$('welcome').style.display='block';startChat();updateSendState()};
+$('newChat').onclick=startChat;
 
-/* ---------- Модальні вікна: пам'ять і налаштування ---------- */
-function closeModal(){$('modalBack').style.display='none'}
-function openModal(mode){
+/* ---------- Модальні вікна: пам'ять, налаштування, дії з чатом ---------- */
+let modalMode='',modalChat=null;
+function closeModal(){$('modalBack').style.display='none';modalMode='';modalChat=null}
+function openModal(mode,chat){
+  modalMode=mode;modalChat=chat||null;
   $('modalBack').style.display='flex';
   const f=$('modalFields');f.innerHTML='';
+  const save=$('saveModal');
   if(mode==='memory'){
     $('modalTitle').textContent="Пам'ять KIO";
-    $('modalText').textContent='Факти, які KIO враховуватиме в кожному чаті. Зберігаються лише в цьому браузері. Не додавай паролі чи ключі.';
-    $('saveModal').style.display='none';
-    renderMemory(f);
+    $('modalText').textContent='Факти, які KIO враховуватиме в кожному чаті. Не додавай паролі чи ключі.';
+    save.style.display='none';renderMemory(f);
+  }else if(mode==='chat'){
+    $('modalTitle').textContent='Чат';
+    $('modalText').textContent='Назва та дії з чатом.';
+    save.style.display='';save.textContent='Зберегти назву';
+    f.innerHTML='<div class="field"><label for="chatTitle">Назва</label><input id="chatTitle" type="text" maxlength="60" autocomplete="off"></div><div class="actions-col"></div>';
+    $('chatTitle').value=chat.title;
+    const col=f.querySelector('.actions-col');
+    const mk=(label,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className='iconbtn'+(cls?' '+cls:'');b.textContent=label;b.onclick=fn;col.appendChild(b)};
+    mk(chat.pinned?'📌 Відкріпити':'📌 Закріпити','',()=>{chat.pinned=!chat.pinned;touch(chat);save_();closeModal()});
+    mk('🧹 Очистити повідомлення','',()=>{
+      if(!confirm('Очистити всі повідомлення в цьому чаті?'))return;
+      chat.messages=[];errors.delete(chat.id);touch(chat);save_();
+      if(current===chat){renderMessages();updateWelcome()}closeModal();
+    });
+    mk('🗑 Видалити чат','danger',()=>{
+      if(!confirm('Видалити цей чат остаточно?'))return;
+      chats=chats.filter(c=>c!==chat);errors.delete(chat.id);
+      if(current===chat){current=null;renderMessages();updateWelcome();updateSendState()}
+      save_();closeModal();
+    });
   }else{
     $('modalTitle').textContent='Налаштування';
     $('modalText').textContent='Профіль і стиль відповідей. Правила чесності змінити не можна.';
-    $('saveModal').style.display='';
+    save.style.display='';save.textContent='Зберегти';
     f.innerHTML=
-      '<div class="field"><label for="setName">Ваше ім’я</label><input id="setName" maxlength="60" autocomplete="off"></div>'+
+      '<div class="field"><label for="setName">Ваше ім’я</label><input id="setName" type="text" maxlength="60" autocomplete="off"></div>'+
       '<div class="field"><label for="setCustom">Додаткові побажання до стилю</label><textarea id="setCustom" maxlength="600" placeholder="Наприклад: відповідай коротко, давай приклади коду"></textarea><small>До 600 символів. Не скасовує вимоги до чесності.</small></div>'+
       '<div class="field"><label class="check"><input type="checkbox" id="setSearch"><span>Пошук в інтернеті для актуальних відповідей</span></label><small id="searchNote"></small></div>'+
       '<div class="field"><label>Дані</label><button class="iconbtn danger" id="wipeChats" type="button">Видалити всі чати</button></div>';
     $('setName').value=profile.name||'';
     $('setCustom').value=profile.custom||'';
-    $('setSearch').checked=Boolean(profile.webSearch);
+    $('setSearch').checked=profile.webSearch!==false;
     $('searchNote').textContent=health.webSearch?'Пошук підключено на сервері.':'Пошук ще не підключено на сервері (потрібна змінна TAVILY_API_KEY у Render).';
     $('wipeChats').onclick=()=>{
-      if(!confirm('Видалити всі чати з цього браузера? Цю дію не можна скасувати.'))return;
-      chats=[];current=null;errors.clear();save();$('messages').innerHTML='';$('welcome').style.display='block';updateSendState();closeModal();
+      if(!confirm('Видалити всі чати? Цю дію не можна скасувати.'))return;
+      chats=[];current=null;errors.clear();save_();renderMessages();updateWelcome();updateSendState();closeModal();
     };
   }
 }
+function save_(){save()}
 function renderMemory(f){
   f.innerHTML='';
   const list=document.createElement('div');list.className='facts';
@@ -269,7 +436,7 @@ function renderMemory(f){
     const row=document.createElement('div');row.className='fact';
     const s=document.createElement('span');s.textContent=fact;
     const b=document.createElement('button');b.type='button';b.textContent='✕';b.setAttribute('aria-label','Видалити факт');
-    b.onclick=()=>{memory.splice(i,1);persist('kio_memory',memory);renderMemory(f)};
+    b.onclick=()=>{memory.splice(i,1);save();renderMemory(f)};
     row.append(s,b);list.appendChild(row);
   });
   const add=document.createElement('div');add.className='addrow';
@@ -278,7 +445,7 @@ function renderMemory(f){
   const doAdd=()=>{
     const v=inp.value.trim();if(!v)return;
     if(memory.length>=30){alert('Максимум 30 фактів. Видали зайві.');return}
-    memory.push(v.slice(0,300));persist('kio_memory',memory);renderMemory(f);
+    memory.push(v.slice(0,300));save();renderMemory(f);
     const next=f.querySelector('.addrow input');if(next)next.focus();
   };
   btn.onclick=doAdd;
@@ -287,20 +454,29 @@ function renderMemory(f){
   f.append(list,add);
 }
 $('saveModal').onclick=()=>{
-  const n=$('setName'),c=$('setCustom');
-  if(n&&c){profile={name:n.value.trim().slice(0,60),custom:c.value.trim().slice(0,600),webSearch:$('setSearch').checked};persist('kio_profile',profile)}
+  if(modalMode==='chat'&&modalChat){
+    const t=$('chatTitle').value.trim().slice(0,60);
+    if(t){modalChat.title=t;touch(modalChat);save()}
+  }else if(modalMode==='settings'){
+    profile={name:$('setName').value.trim().slice(0,60),custom:$('setCustom').value.trim().slice(0,600),webSearch:$('setSearch').checked};
+    save();
+  }
   closeModal();
 };
-$('memoryBtn').onclick=()=>openModal('memory');
-$('settingsBtn').onclick=()=>openModal('settings');
+$('memoryBtn').onclick=()=>{closeDrawer();openModal('memory')};
+$('settingsBtn').onclick=()=>{closeDrawer();openModal('settings')};
 $('mobileSettings').onclick=()=>openModal('settings');
 $('closeModal').onclick=closeModal;
 $('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeDrawer()}});
 
-renderHistory();
-updateSendState();
-checkHealth();
+/* ---------- Запуск ---------- */
+(async function init(){
+  renderHistory();updateWelcome();updateSendState();renderAccount();
+  await Promise.all([checkHealth(),loadMe()]);
+  if(me.user&&me.syncReady)await loadRemote();
+  renderAccount();renderHistory();
+})();
 </script>
 </body>
 </html>
