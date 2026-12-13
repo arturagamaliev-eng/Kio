@@ -35,7 +35,7 @@ button,textarea,input{font:inherit}button{cursor:pointer}button:disabled{cursor:
 .account small{color:var(--muted);font-size:12px}
 .acc-name{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .main{min-width:0;display:flex;flex-direction:column;min-height:100dvh}
-.topbar{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:10px}
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);height:calc(68px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 28px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
 .topbar-left{display:flex;align-items:center;gap:12px;min-width:0}
 .topbar-title{font-weight:600;letter-spacing:.3px}.topbar-sub{color:var(--muted);font-size:12px}
 .iconbtn{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 11px}
@@ -90,7 +90,7 @@ textarea{resize:none;min-height:28px;max-height:150px;flex:1;background:transpar
   .sidebar.open{transform:none}
   .sidebar.open ~ .drawer-back,.drawer-back.show{display:block}
   .menu-btn{display:inline-block}
-  .topbar{padding:0 16px}.content{padding:25px 16px 14px}.welcome{margin:auto 0 22px}
+  .topbar{padding-left:16px;padding-right:16px}.content{padding:25px 16px 14px}.welcome{margin:auto 0 22px}
   .hist-wrap{flex:none;min-height:120px}
   .more{padding:8px 12px}
 }
@@ -420,7 +420,7 @@ function openModal(mode,chat){
     $('setName').value=profile.name||'';
     $('setCustom').value=profile.custom||'';
     $('setSearch').checked=profile.webSearch!==false;
-    $('searchNote').textContent=health.webSearch?'Пошук підключено на сервері.':'Пошук ще не підключено на сервері (потрібна змінна TAVILY_API_KEY у Render).';
+    $('searchNote').textContent=health.webSearch?(health.searchProvider==='wikipedia'?'Пошук працює через Вікіпедію (безкоштовно). Для новин додай TAVILY_API_KEY.':'Пошук підключено: Tavily, а коли ліміт вичерпано — Вікіпедія.'):'Пошук недоступний.';
     $('wipeChats').onclick=()=>{
       if(!confirm('Видалити всі чати? Цю дію не можна скасувати.'))return;
       chats=[];current=null;errors.clear();save_();renderMessages();updateWelcome();updateSendState();closeModal();

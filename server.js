@@ -332,7 +332,7 @@ function asksAboutDeveloper(text) {
 }
 
 // ---- Пошук в інтернеті (Tavily; лише якщо задано TAVILY_API_KEY) ----
-async function webSearch(query) {
+async function tavilySearch(query) {
   const key = getSearchKey();
   if (!key) return [];
   const controller = new AbortController();
@@ -362,6 +362,43 @@ async function webSearch(query) {
   }
 }
 
+// ---- Безкоштовний запасний пошук: Вікіпедія (без ключа, без реєстрації) ----
+async function wikiSearch(query) {
+  const lang = /[а-яіїєґё]/i.test(query) ? 'uk' : 'en';
+  const url = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query.slice(0, 300))}` +
+    '&gsrlimit=3&prop=extracts|info&exintro=1&explaintext=1&exchars=700&exlimit=3&inprop=url&format=json&origin=*';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const r = await fetch(url, {
+      headers: { 'User-Agent': 'KIO-assistant/1.0 (https://kio-ai-fk71.onrender.com)' },
+      signal: controller.signal
+    });
+    if (!r.ok) {
+      console.error(`[search] Wikipedia HTTP ${r.status}`);
+      return [];
+    }
+    const data = await r.json();
+    const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
+    return pages
+      .sort((a, b) => (a.index || 0) - (b.index || 0))
+      .map(x => ({ title: clean(x.title, 150), url: clean(x.fullurl, 300), content: clean(x.extract, 700) }))
+      .filter(x => /^https?:\/\//.test(x.url) && x.content);
+  } catch (err) {
+    console.error('[search] Wikipedia error:', err && err.message ? err.message : err);
+    return [];
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Спочатку Tavily (якщо є ключ і ліміт), інакше — Вікіпедія
+async function webSearch(query) {
+  const fromTavily = await tavilySearch(query);
+  if (fromTavily.length) return fromTavily;
+  return wikiSearch(query);
+}
+
 // ---- Перевірка налаштувань (значення секретів НІКОЛИ не повертаються) ----
 app.get('/api/health', (_req, res) => {
   const cfg = getConfig();
@@ -369,7 +406,8 @@ app.get('/api/health', (_req, res) => {
   res.json({
     ok: cfg.ready,
     model: MODEL,
-    webSearch: Boolean(getSearchKey()),
+    webSearch: true,
+    searchProvider: getSearchKey() ? 'tavily+wikipedia' : 'wikipedia',
     googleLogin: getAuthConfig().ready,
     historyStorage: getKvConfig().ready,
     configured: {
@@ -410,7 +448,7 @@ app.post('/api/chat', rateLimit, async (req, res) => {
   }
 
   let sources = [];
-  if (body.webSearch === true && getSearchKey() && lastText.length > 6) {
+  if (body.webSearch === true && lastText.length > 6) {
     sources = await webSearch(lastText);
   }
 
@@ -501,5 +539,5 @@ app.use((err, _req, res, _next) => {
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`KIO website running on port ${PORT}`);
   console.log(`Cloudflare Workers AI: ${getConfig().ready ? 'налаштовано' : 'НЕ налаштовано (перевір змінні середовища)'}`);
-  console.log(`Вхід через Google: ${getAuthConfig().ready ? 'так' : 'ні'}; сховище історії: ${getKvConfig().ready ? 'так' : 'ні'}; пошук: ${getSearchKey() ? 'так' : 'ні'}`);
+  console.log(`Вхід через Google: ${getAuthConfig().ready ? 'так' : 'ні'}; сховище історії: ${getKvConfig().ready ? 'так' : 'ні'}; пошук: ${getSearchKey() ? 'Tavily + Вікіпедія' : 'Вікіпедія'}`);
 });
